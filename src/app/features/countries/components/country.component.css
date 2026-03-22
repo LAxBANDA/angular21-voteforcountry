@@ -1,0 +1,120 @@
+/* Opacidad para el select cuando la opción seleccionada no tiene valor */
+.vote-form select:invalid {
+  opacity: 0.5;
+}
+.vote-form select option {
+  color: var(--default-color-text);
+}
+
+
+.vote-form {
+  display: flex;
+  flex-direction: row;
+  gap: 10px;
+  align-items: baseline;
+  background: var(--default-color);
+  border-radius: var(--default-radius-2);
+  padding: 20px 10px;
+}
+
+.no-data {
+  text-align: center;
+  padding: 40px 0;
+  opacity: 0.6;
+  font-style: italic;
+}
+
+.error {
+  color: #d32f2f;
+  margin-bottom: 10px;
+}
+
+.error-message{
+  color: red;
+  height: 20px;
+}
+
+.success {
+  color: #388e3c;
+  margin-bottom: 10px;
+}
+.table-section {
+  margin-top: 20px;
+  padding: 20px 10px;
+}
+.search {
+  padding: 6px;
+  border: 1px solid #ccc;
+  border: none;
+  min-width: 415px;
+}
+
+.search-container{
+  background: white;
+  width: fit-content;
+  padding: 6px;
+  border-radius: 8px;
+  border: 1px solid var(--border-color);
+}
+
+table {
+  width: 100%;
+  background: var(--default-color);
+  border-radius: var(--default-radius-2);
+  padding: 10px;
+}
+th, td {
+  padding: 8px;
+  text-align: left;
+}
+th {
+}
+
+fieldset {
+  border: 0;
+  width: stretch;
+  margin-inline: 0;
+}
+
+.fields-row{
+  display: flex;
+  flex-direction: row;
+  gap: 0 10px;
+}
+
+.field-container{
+  flex:1;
+  display:flex;
+  flex-direction:column;
+}
+
+
+@media (max-width: 768px) {
+  .vote-form {
+    flex-direction: column;
+  }
+
+  .fields-row{
+    flex-direction: column;
+    gap: 10px 0;
+  }
+
+  button{
+    width: 100%;
+  }
+
+  .search-container{
+    width: stretch;
+    display: inline-flex;
+    align-items: center;
+
+    input {
+      width: inherit;
+      min-width: inherit;
+    }
+  }
+
+  .table-section table {
+    font-size: 0.8rem;
+  }
+}

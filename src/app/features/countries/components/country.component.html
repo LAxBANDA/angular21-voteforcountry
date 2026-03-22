@@ -1,0 +1,131 @@
+<div class="container mt-40">
+
+  @if (message()) {
+    <app-alert-message
+      class="mt-10"
+      [type]="message()!.type"
+      [message]="message()!.text">
+    </app-alert-message>
+  }
+  @else {
+    <form [formGroup]="voteForm" (ngSubmit)="submitVote()" class="vote-form">
+      <fieldset>
+        <legend class="font-weight-bold mb-10">
+          Vote your Favourite Country
+        </legend>
+
+        <div class="fields-row">
+
+          <div class="field-container">
+            <input
+              formControlName="name"
+              placeholder="Name"
+              [class.error]="isInvalidField('name')"
+              required
+            />
+            <span
+              [hidden]="!isInvalidField('name')"
+              class="error-message"
+            >
+              Invalid name
+            </span>
+          </div>
+
+          <div class="field-container">
+            <input
+              formControlName="email"
+              placeholder="Email"
+              type="email"
+              [class.error]="isInvalidField('email')"
+              required
+            />
+            <span
+              [hidden]="!isInvalidField('email')"
+              class="error-message"
+            >
+              Invalid email
+            </span>
+          </div>
+
+          <div class="field-container">
+            <select
+              formControlName="country"
+              [class.error]="isInvalidField('country')"
+              required
+            >
+              <option value="" disabled>Country</option>
+
+              @for (c of countries(); track c) {
+                <option [value]="c.country">{{ c.country }}</option>
+              }
+
+            </select>
+
+            <span
+              [hidden]="!isInvalidField('country')"
+              class="error-message"
+            >
+              Invalid country
+            </span>
+          </div>
+
+        </div>
+      </fieldset>
+
+      <button
+        type="submit"
+        [disabled]="cantSubmitForm"
+      >
+        {{ buttonText }}
+      </button>
+
+    </form>
+  }
+  <div class="table-section">
+    <h2 class="font-weight-bold">Top 10 Most Voted Countries</h2>
+
+
+    <div class="search-container mb-16 clickable" (click)="searchInput.focus()">
+      <app-icon name="search" size="1.4em"></app-icon>
+      <input
+        #searchInput
+        [ngModel]="search()"
+        (ngModelChange)="setSearch($event)"
+        placeholder="Search Country, Capital City, Region or Subregion"
+        class="search"
+      />
+    </div>
+
+    <table>
+      <thead>
+        <tr>
+          @for (field of fields; track field) {
+            <th>{{ field }}</th>
+          }
+        </tr>
+      </thead>
+
+      <tbody>
+        @if (filteredCountries().length === 0) {
+          <tr>
+            <td colspan="5" class="no-data">
+              No countries found
+            </td>
+          </tr>
+        }
+        @for (c of filteredCountries(); track c) {
+          <tr>
+            <td>{{ c.country }}</td>
+            <td>{{ c.capital }}</td>
+            <td>{{ c.region }}</td>
+            <td>{{ c.subregion }}</td>
+            <td>{{ c.votes }}</td>
+          </tr>
+        }
+      </tbody>
+
+    </table>
+
+  </div>
+
+</div>

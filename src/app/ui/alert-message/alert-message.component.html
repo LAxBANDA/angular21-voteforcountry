@@ -1,0 +1,4 @@
+<div *ngIf="message" class="alert-message" [class.error]="type === 'error'" [class.success]="type === 'success'">
+  <app-icon [name]="icon.name" size="1.2em" [color]="icon.color" class="mr-6"></app-icon>
+  {{ message }}
+</div>
